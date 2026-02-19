@@ -15,10 +15,10 @@ import javax.inject.Singleton
 
 /**
  * Session manager — mirrors iOS SessionStore.
- * Listens to auth state and exposes reactive session state.
+ * Bootstraps from persisted auth state on cold start.
  *
- * Currently wired to MockAuthService. When Firebase is configured,
- * swap to FirebaseAuth.AuthStateListener pattern.
+ * Flow: App launch → bootstrap() → check DataStore → emit auth state
+ * User kills app → comes back → session restored automatically.
  */
 @Singleton
 class SessionManager @Inject constructor(
@@ -33,8 +33,12 @@ class SessionManager @Inject constructor(
     val isBootstrapping: StateFlow<Boolean> = _isBootstrapping.asStateFlow()
 
     init {
-        AppLogger.info("SessionManager: Initializing (mock mode)", category = "Session")
+        AppLogger.info("SessionManager: Initializing", category = "Session")
         scope.launch {
+            // Bootstrap — restore session from DataStore
+            mockAuthService.bootstrap()
+
+            // Then observe ongoing auth state changes
             mockAuthService.authState.collectLatest { hasUser ->
                 AppLogger.info("SessionManager: Auth state → $hasUser", category = "Session")
                 _isAuthenticated.value = hasUser

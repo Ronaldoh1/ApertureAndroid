@@ -18,9 +18,7 @@ import javax.inject.Singleton
 
 /**
  * App-level DI — mirrors iOS AppAssembly.
- *
- * Currently uses MockAuthService (no Firebase needed).
- * When google-services.json is added, swap to AuthServiceImpl + FirebaseAuth.
+ * MockAuthService now has DataStore persistence (survives app kill).
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -28,7 +26,9 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideMockAuthService(): MockAuthService = MockAuthService()
+    fun provideMockAuthService(
+        @ApplicationContext context: Context,
+    ): MockAuthService = MockAuthService(context)
 
     @Provides
     @Singleton

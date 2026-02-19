@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-# Clean ANSI colors - freshly defined
 RESET='\033[0m'
 BOLD='\033[1m'
 CYAN='\033[36m'
@@ -42,40 +41,6 @@ run() {
   read -r
 }
 
-quick_commit() {
-  echo -e "${YELLOW}Quick Commit${RESET}"
-  echo -e "──────────────────────────────────────────────────────────────"
-
-  # Title
-  read -r "title?${BLUE}Commit title (required): ${RESET}"
-  if [[ -z "$title" ]]; then
-    error "Title is required. Aborting."
-    echo -e "\n${GREEN}Press Enter...${RESET}"
-    read -r
-    return
-  fi
-
-  # Optional body
-  echo -e "${DIM}Enter description (optional). Press Enter on empty line to finish.${RESET}"
-  body=""
-  while IFS= read -r line; do
-    [[ -z "$line" ]] && break
-    body+="$line\n"
-  done
-
-  git add . || { error "git add failed"; return; }
-
-  if [[ -n "$body" ]]; then
-    git commit -m "$title" -m "$body" || { error "Commit failed"; return; }
-  else
-    git commit -m "$title" || { error "Commit failed"; return; }
-  fi
-
-  success "Committed successfully: $title"
-  echo -e "\n${GREEN}Press Enter to return to menu...${RESET}"
-  read -r
-}
-
 show_menu() {
   clear
   echo -e "${CYAN}${BOLD}══════════════════════════════════════════════════════════════${RESET}"
@@ -83,7 +48,7 @@ show_menu() {
   echo -e "${CYAN}${BOLD}══════════════════════════════════════════════════════════════${RESET}"
   echo -e "Root: ${YELLOW}$ROOT${RESET}\n"
 
-  printf "  ${GREEN}1)${RESET} Run on Emulator\n"
+  printf "  ${GREEN}1)${RESET} Run on Emulator (force fresh launch)\n"
   printf "  ${GREEN}2)${RESET} Run on Device\n"
   printf "  ${GREEN}3)${RESET} Build Debug APK\n"
   printf "  ${GREEN}4)${RESET} Build Debug APK LOUD (debug)\n"
@@ -104,7 +69,14 @@ while true; do
       echo -e "\n${CYAN}Thanks!${RESET} Terminal stays open — type ${YELLOW}exit${RESET} when ready."
       exec $SHELL -l
       ;;
-    1) run "./gradlew assembleDebug installDebug && adb shell am start -n com.ronaldoh1.aperture/.MainActivity" "Run on Emulator" ;;
+    1)
+      echo -e "${YELLOW}Launching emulator visibly...${RESET}"
+      emulator -avd test_avd &  # no redirection — window will appear
+      sleep 5  # give it time to boot
+      echo -e "${YELLOW}Force-stopping app for fresh launch...${RESET}"
+      adb shell am force-stop com.ronaldoh1.aperture 2>/dev/null || true
+      run "./gradlew assembleDebug installDebug && adb shell am start -n com.ronaldoh1.aperture/.MainActivity" "Run on Emulator (fresh launch)"
+      ;;
     2) run "./gradlew assembleDebug installDebug" "Run on Device" ;;
     3) run "./gradlew assembleDebug" "Build Debug APK" ;;
     4) run "./gradlew assembleDebug --stacktrace --info --debug --warning-mode all --console=plain" "Build Debug APK LOUD" ;;

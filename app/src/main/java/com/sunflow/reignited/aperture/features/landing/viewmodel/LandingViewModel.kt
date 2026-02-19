@@ -8,6 +8,7 @@ import com.sunflow.reignited.aperture.features.landing.contract.LandingRoute
 import com.sunflow.reignited.aperture.features.landing.contract.LandingUiState
 import com.sunflow.reignited.aperture.features.landing.datasource.LandingDataSource
 import com.sunflow.reignited.aperture.features.landing.entity.LandingCard
+import com.sunflow.reignited.aperture.navigation.TabNavigator
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,10 +22,12 @@ import javax.inject.Inject
 
 /**
  * Landing ViewModel — mirrors iOS LandingPresenter.
+ * Card taps route to the appropriate tab via TabNavigator.
  */
 @HiltViewModel
 class LandingViewModel @Inject constructor(
     private val dataSource: LandingDataSource,
+    private val tabNavigator: TabNavigator,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LandingUiState())
@@ -68,8 +71,10 @@ class LandingViewModel @Inject constructor(
     }
 
     private fun onCardTapped(card: LandingCard) {
-        AppLogger.info("Landing: Card tapped — ${card.title}", category = "Landing")
-        // Cards can navigate to specific routes when wired
-        // For now, just log the tap
+        AppLogger.info("Landing: Card tapped — ${card.title} → route=${card.route}", category = "Landing")
+        val tab = tabNavigator.routeToTab(card.route)
+        if (tab != null) {
+            tabNavigator.navigateToTab(tab)
+        }
     }
 }

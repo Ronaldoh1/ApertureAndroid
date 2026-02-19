@@ -20,14 +20,13 @@ import com.sunflow.reignited.aperture.session.SessionManager
 
 /**
  * Root navigation graph — mirrors iOS AppRootView.
- *
- * Flow: Bootstrap → Tutorial (if first time) → Auth → RootTabScreen
- * SessionManager drives auth state transitions automatically.
+ * Now passes TabNavigator through to RootTabScreen for card routing.
  */
 @Composable
 fun AppNavGraph(
     sessionManager: SessionManager,
     onboardingManager: OnboardingManager,
+    tabNavigator: TabNavigator,
 ) {
     val navController = rememberNavController()
 
@@ -36,7 +35,6 @@ fun AppNavGraph(
     val isAuthenticated by sessionManager.isAuthenticated.collectAsStateWithLifecycle()
     val hasSeenTutorial by onboardingManager.hasSeenTutorial.collectAsStateWithLifecycle()
 
-    // Determine start destination based on state
     val startDestination = when {
         isBootstrapping || isOnboardingBootstrapping -> "loading"
         !hasSeenTutorial -> AppRoute.Tutorial.route
@@ -44,7 +42,6 @@ fun AppNavGraph(
         else -> AppRoute.Main.route
     }
 
-    // React to auth state changes (mirrors SessionStore → AppRootView)
     LaunchedEffect(isAuthenticated, hasSeenTutorial, isBootstrapping, isOnboardingBootstrapping) {
         if (isBootstrapping || isOnboardingBootstrapping) return@LaunchedEffect
 
@@ -77,12 +74,10 @@ fun AppNavGraph(
         navController = navController,
         startDestination = startDestination,
     ) {
-        // Loading / Bootstrap
         composable("loading") {
             LoadingOverlay(message = "Opening the aperture…")
         }
 
-        // Tutorial
         composable(AppRoute.Tutorial.route) {
             TutorialScreen(
                 onRoute = { route ->
@@ -108,7 +103,6 @@ fun AppNavGraph(
             )
         }
 
-        // Auth
         composable(
             route = AppRoute.Auth.route,
             arguments = listOf(
@@ -122,9 +116,7 @@ fun AppNavGraph(
                 onRoute = { route ->
                     AppLogger.info("Auth route: $route", category = "Nav")
                     when (route) {
-                        is AuthRoute.Landing -> {
-                            // SessionManager auto-detects auth state change
-                        }
+                        is AuthRoute.Landing -> { /* SessionManager auto-detects */ }
                         is AuthRoute.Tutorial -> {
                             onboardingManager.resetForDebug()
                             navController.navigate(AppRoute.Tutorial.route) {
@@ -136,9 +128,8 @@ fun AppNavGraph(
             )
         }
 
-        // Main — RootTabScreen with 5-tab bottom nav
         composable(AppRoute.Main.route) {
-            RootTabScreen()
+            RootTabScreen(tabNavigator = tabNavigator)
         }
     }
 }
