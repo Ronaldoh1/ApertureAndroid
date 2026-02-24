@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.preferences
+object PreferencesManager { var darkMode: Boolean = true; var hapticEnabled: Boolean = true; var notificationsEnabled: Boolean = true; var fontSize: Float = 1.0f; var reduceAnimations: Boolean = false }

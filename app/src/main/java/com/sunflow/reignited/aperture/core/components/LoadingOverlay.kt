@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.components
+import androidx.compose.foundation.background; import androidx.compose.foundation.layout.*; import androidx.compose.material3.CircularProgressIndicator; import androidx.compose.runtime.Composable; import androidx.compose.ui.Alignment; import androidx.compose.ui.Modifier; import androidx.compose.ui.graphics.Color
+@Composable fun LoadingOverlay() { Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Color(0xFFFFD700)) } }

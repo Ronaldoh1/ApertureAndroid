@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.intelligence
+object CourseRecommendationEngine { fun recommend(completedIds: List<String>, persona: String): List<String> { return listOf("pattern_recognition", "consciousness_phd", "sacred_geometry").filter { it !in completedIds } } }

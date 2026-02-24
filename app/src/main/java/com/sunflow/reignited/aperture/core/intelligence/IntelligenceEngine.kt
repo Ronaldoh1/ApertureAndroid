@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.intelligence
+object IntelligenceEngine { fun analyzeText(text: String): Map<String, Float> = mapOf("manipulation" to 0f, "fear" to 0f, "authority" to 0f); fun suggestCourses(interests: List<String>): List<String> = emptyList() }

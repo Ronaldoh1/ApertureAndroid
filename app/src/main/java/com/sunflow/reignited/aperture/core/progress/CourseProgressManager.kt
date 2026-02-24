@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.progress
+object CourseProgressManager { private val progress = mutableMapOf<String, Float>(); fun setProgress(courseId: String, pct: Float) { progress[courseId] = pct }; fun getProgress(courseId: String): Float = progress[courseId] ?: 0f; fun isComplete(courseId: String): Boolean = getProgress(courseId) >= 1f }

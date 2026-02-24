@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.auth
+object BiometricAuth { fun isAvailable(): Boolean = false; fun authenticate(onSuccess: () -> Unit, onError: (String) -> Unit) { onError("Not implemented") } }

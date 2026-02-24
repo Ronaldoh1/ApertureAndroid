@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.persistence
+import android.content.Context; import android.content.SharedPreferences
+object PersistenceManager { private var prefs: SharedPreferences? = null; fun init(context: Context) { prefs = context.getSharedPreferences("aperture_data", Context.MODE_PRIVATE) }; fun saveString(key: String, value: String) { prefs?.edit()?.putString(key, value)?.apply() }; fun getString(key: String): String? = prefs?.getString(key, null) }

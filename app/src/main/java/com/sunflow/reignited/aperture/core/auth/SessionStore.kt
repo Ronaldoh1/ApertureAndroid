@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.auth
+object SessionStore { var token: String? = null; var userId: String? = null; var isAuthenticated: Boolean = false; fun clear() { token = null; userId = null; isAuthenticated = false } }

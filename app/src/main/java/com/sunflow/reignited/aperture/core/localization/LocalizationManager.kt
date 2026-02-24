@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.localization
+object LocalizationManager { var currentLanguage: String = "en"; val supportedLanguages = listOf("en", "es"); fun getString(key: String): String = key }

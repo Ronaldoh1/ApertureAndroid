@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.feedback
+data class FeedbackEntry(val id: String = java.util.UUID.randomUUID().toString(), val message: String, val category: String, val timestamp: Long = System.currentTimeMillis())
+object FeedbackManager { private val entries = mutableListOf<FeedbackEntry>(); fun submit(message: String, category: String) { entries.add(FeedbackEntry(message = message, category = category)) } }

@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.intelligence
+object UserBehaviorAnalytics { var sessionCount: Int = 0; var avgSessionMinutes: Float = 0f; var mostViewedModule: String = ""; fun trackEvent(event: String, module: String) { sessionCount++ } }

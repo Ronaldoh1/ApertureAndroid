@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.legal
+object LegalManager { val privacyPolicyUrl = "https://sunflow.app/privacy"; val termsUrl = "https://sunflow.app/terms"; val disclaimerText = "SunFlow: Reignited is an educational platform. Content is for informational purposes only. Always consult qualified professionals for medical, legal, or financial advice." }

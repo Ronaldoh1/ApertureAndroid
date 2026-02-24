@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.featureflags
+enum class Feature(val key: String, val defaultEnabled: Boolean) { GOD_MODE("god_mode", false), PREMIUM("premium", false), BETA("beta", false), FOOD_CONSCIOUSNESS("food_consciousness", true), FLOW_STATE("flow_state", true) }

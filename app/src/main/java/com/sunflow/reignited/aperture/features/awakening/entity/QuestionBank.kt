@@ -1,0 +1,66 @@
+package com.sunflow.reignited.aperture.features.awakening.entity
+
+object QuestionBank {
+    val questions: Map<QuestionCategory, List<String>> = mapOf(
+        QuestionCategory.FUNDAMENTALS to listOf(
+            "Why do I believe what I believe about success?",
+            "Who taught me what's 'normal'?",
+            "What would I do if I knew I couldn't fail?",
+            "What belief am I most afraid to question?",
+            "If I had no memory of my past, who would I be?",
+            "What do I believe about myself that I've never examined?",
+            "What 'truth' have I accepted without evidence?",
+            "Which of my beliefs serve me vs. serve others?",
+        ),
+        QuestionCategory.AUTHORITY to listOf(
+            "Who benefits from my obedience?",
+            "What would happen if I stopped seeking permission?",
+            "When did I first learn to doubt my own judgment?",
+            "Who told me I needed an authority to validate my truth?",
+            "What am I accepting as 'just how things are'?",
+            "Who profits from my compliance?",
+            "What rules do I follow that I've never questioned?",
+            "When do I give away my power without realizing it?",
+        ),
+        QuestionCategory.IDENTITY to listOf(
+            "Who am I without my job title?",
+            "What parts of 'me' are actually inherited programming?",
+            "What would I do differently if no one was watching?",
+            "Am I living my life or performing a role?",
+            "What am I pretending not to know about myself?",
+            "Who would I be if I stopped defending my identity?",
+            "What mask do I wear most often?",
+            "What would I have to give up to be fully authentic?",
+        ),
+        QuestionCategory.PURPOSE to listOf(
+            "What am I avoiding by staying busy?",
+            "What would I do if money was irrelevant?",
+            "What dream did I abandon to be 'practical'?",
+            "What would I create if I had unlimited resources?",
+            "What legacy am I actually building?",
+            "What would I regret not doing on my deathbed?",
+            "What am I here to contribute?",
+            "What problem am I uniquely positioned to solve?",
+        ),
+        QuestionCategory.RELATIONSHIPS to listOf(
+            "Who am I trying to please at my own expense?",
+            "What relationship patterns keep repeating?",
+            "What am I tolerating that I shouldn't?",
+            "Who do I become around certain people?",
+            "What boundaries have I failed to set?",
+            "Who am I trying to save instead of living my own life?",
+            "What am I not saying that needs to be said?",
+            "Which relationships drain me vs. energize me?",
+        ),
+        QuestionCategory.REALITY to listOf(
+            "What if everything I was taught about reality is wrong?",
+            "How much of what I experience is filtered through programming?",
+            "What am I perceiving that others are missing?",
+            "What 'conspiracy theory' might actually be true?",
+            "What's the difference between my thoughts and who I am?",
+            "If consciousness is primary, what does that mean for my life?",
+            "What patterns do I see that others don't?",
+            "What would change if I knew I was eternal?",
+        ),
+    )
+}

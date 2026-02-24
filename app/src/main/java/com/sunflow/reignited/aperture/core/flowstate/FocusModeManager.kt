@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.flowstate
+object FocusModeManager { var dndEnabled: Boolean = false; var notificationsBlocked: Boolean = false; fun enableFocusMode() { dndEnabled = true; notificationsBlocked = true }; fun disableFocusMode() { dndEnabled = false; notificationsBlocked = false } }

@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.settings
+object SettingsManager { var autoPlayVideos: Boolean = false; var downloadOverWifi: Boolean = true; var showNotifications: Boolean = true; var language: String = "en" }

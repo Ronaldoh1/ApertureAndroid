@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.services
+object AuthService { suspend fun login(email: String, password: String): Boolean = false; suspend fun register(email: String, password: String): Boolean = false; suspend fun logout() {} }

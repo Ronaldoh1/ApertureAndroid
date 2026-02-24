@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.pill
+import androidx.compose.foundation.background; import androidx.compose.foundation.layout.padding; import androidx.compose.foundation.shape.RoundedCornerShape; import androidx.compose.material3.Text; import androidx.compose.runtime.Composable; import androidx.compose.ui.Modifier; import androidx.compose.ui.draw.clip; import androidx.compose.ui.graphics.Color; import androidx.compose.ui.unit.dp; import androidx.compose.ui.unit.sp
+@Composable fun PillBadge(text: String, color: Color = Color(0xFFFFD700)) { Text(text, fontSize = 8.sp, color = Color.White, modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(color.copy(alpha = 0.3f)).padding(horizontal = 6.dp, vertical = 2.dp)) }

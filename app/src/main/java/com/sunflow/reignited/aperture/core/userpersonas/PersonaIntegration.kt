@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.userpersonas
+object PersonaIntegration { fun getPersonalizedCourses(persona: String): List<String> = when(persona) { "seeker" -> listOf("pattern_recognition","consciousness_phd"); "questioner" -> listOf("psyop_detection","sacred_geometry"); "awakened" -> listOf("godmode_esoteric","emerald_tablets"); else -> listOf("journeys_of_awakening") } }

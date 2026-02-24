@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.notes
+data class CosmicNote(val id: String = java.util.UUID.randomUUID().toString(), val title: String, val body: String, val moduleId: String? = null, val timestamp: Long = System.currentTimeMillis())
+object NotesManager { private val notes = mutableListOf<CosmicNote>(); fun add(note: CosmicNote) { notes.add(note) }; fun getAll(): List<CosmicNote> = notes.toList(); fun delete(id: String) { notes.removeAll { it.id == id } } }

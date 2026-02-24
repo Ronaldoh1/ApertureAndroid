@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.progress
+data class EngagementMetric(val courseId: String, val timeSpentMinutes: Int, val lessonsViewed: Int, val quizScore: Int?)
+object CourseEngagementTracker { private val metrics = mutableListOf<EngagementMetric>(); fun track(metric: EngagementMetric) { metrics.add(metric) }; fun getForCourse(id: String): EngagementMetric? = metrics.lastOrNull { it.courseId == id } }

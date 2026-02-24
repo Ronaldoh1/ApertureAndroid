@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.components
+import androidx.compose.foundation.layout.fillMaxWidth; import androidx.compose.foundation.layout.height; import androidx.compose.foundation.shape.RoundedCornerShape; import androidx.compose.material3.*; import androidx.compose.runtime.Composable; import androidx.compose.ui.Modifier; import androidx.compose.ui.graphics.Color; import androidx.compose.ui.unit.dp
+@Composable fun CosmicButton(text: String, onClick: () -> Unit, color: Color = Color(0xFFFFD700), modifier: Modifier = Modifier.fillMaxWidth().height(50.dp)) { Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = color), shape = RoundedCornerShape(14.dp), modifier = modifier) { Text(text) } }

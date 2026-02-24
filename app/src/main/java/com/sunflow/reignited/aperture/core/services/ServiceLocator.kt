@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.services
+object ServiceLocator { private val services = mutableMapOf<String, Any>(); fun <T: Any> register(key: String, service: T) { services[key] = service }; @Suppress("UNCHECKED_CAST") fun <T> get(key: String): T? = services[key] as? T }

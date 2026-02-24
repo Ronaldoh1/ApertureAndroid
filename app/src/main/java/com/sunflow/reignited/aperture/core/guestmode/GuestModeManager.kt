@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.guestmode
+object GuestModeManager { var isGuest: Boolean = false; val accessibleFeatures = setOf("timeline", "cosmos", "courses_preview"); fun canAccess(feature: String): Boolean = !isGuest || feature in accessibleFeatures }

@@ -1,0 +1,3 @@
+package com.sunflow.reignited.aperture.core.citations
+data class Citation(val id: String, val type: String, val title: String, val author: String, val year: String?, val url: String?, val tags: List<String> = emptyList())
+object CitationManager { private val citations = mutableListOf<Citation>(); fun addAll(list: List<Citation>) { citations.addAll(list) }; fun getForCourse(courseId: String): List<Citation> = citations.filter { it.id.startsWith(courseId) } }

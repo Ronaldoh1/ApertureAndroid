@@ -1,0 +1,2 @@
+package com.sunflow.reignited.aperture.core.security
+object SecurityManager { fun hashPassword(password: String): String = password.hashCode().toString(); fun validateEmail(email: String): Boolean = email.contains("@") && email.contains(".") }
